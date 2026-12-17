@@ -76,5 +76,6 @@ It also compares `molecules.js` with the lewisstructures clone.
 - `?mute=1`
 - `?motion=0`
 
-Current version: **1.0** (2026-12-16).
+Current version: **1.1** (2026-12-16).
+- 1.1 (2026-12-16): Big-screen layout (1100 px and up), like Chirality Pilot. Shape School and the Drop Zone open on a night-sky launch pad: the next lesson or level with one Start button, its molecule spinning in 3-D, a progress ring, a route of every level (stars on each), and a pane with the picked level's molecules. While a molecule is in play the stage fills the left side and a white console on the right holds every control; Reference, Journey and the videos sit in a row below. Phones and screens under 1100 px are unchanged.
 - 1.0 (2026-12-16): First version. No art yet: see ART-BRIEF.md. The game draws its own logo and shows emoji on the tiles until the pictures arrive.

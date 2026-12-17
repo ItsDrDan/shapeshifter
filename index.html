@@ -140,6 +140,57 @@ table.vs{border-collapse:collapse;width:100%;font-size:12.5px}table.vs th,table.
 @media(min-width:1001px){#view.dd-split{--dd-cols:minmax(0,1.05fr) minmax(0,1fr)}#view.dd-split>.chipbar{grid-column:2}}
 @media(max-width:700px){.app{padding:10px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.options{grid-template-columns:1fr}.stats{width:100%}.stat{flex:1;min-width:0}
  .toprow h2{font-size:21px}.prompt{font-size:18px}.card{padding:12px}.keypad button{min-height:48px;font-size:19px}}
+
+/* ================= big screens (1100 px and up): their own layout ================= */
+/* launch pad: the Shape School and Drop Zone menus as a night-sky deck */
+.deck{position:relative;overflow:hidden;margin-top:12px;border-radius:28px;padding:26px 28px 28px;color:#eef2ff;background:linear-gradient(155deg,#0f1838 0%,#1b2a62 55%,#1f3d5c 100%);box-shadow:0 18px 40px #1b2a6240}
+.deck::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 33% 72%,#fff,transparent),radial-gradient(1.6px 1.6px at 58% 12%,#fff,transparent),radial-gradient(1px 1px at 81% 44%,#fff,transparent),radial-gradient(1.3px 1.3px at 91% 86%,#fff,transparent),radial-gradient(1px 1px at 22% 92%,#fff,transparent),radial-gradient(1.2px 1.2px at 47% 40%,#fff,transparent);background-size:420px 300px}
+.deck::after{content:'';position:absolute;left:8%;right:8%;bottom:-34px;height:60px;border-radius:50%;background:radial-gradient(ellipse,#3fd0b866,transparent 70%);pointer-events:none}
+.deck>*{position:relative;z-index:1}
+.dk-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;background:#ffffff10;border:1px solid #ffffff26;border-radius:24px;padding:22px 28px}
+.dk-art{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2c4482,#121d44);box-shadow:0 0 0 6px #ffffff18,0 0 46px #3fd0b855;overflow:hidden;cursor:grab;touch-action:pan-y}
+.dk-art svg{display:block;width:100%;height:100%}
+.dk-say small{display:block;font-size:13.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#9fe8da}.dk-say b{display:block;font-size:36px;line-height:1.1;color:#fff;margin:4px 0 6px}
+.dk-say p{margin:0 0 16px;font-size:18px;line-height:1.45;color:#dbe2ff;max-width:640px}.dk-say p b{display:inline;font-size:inherit;color:#f7c968;margin:0}
+.dk-say .dd-btn{min-height:60px;font-size:20px;padding:0 34px;border-radius:18px;box-shadow:0 8px 22px #0006}
+.dk-ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(#f7c968 var(--p),#ffffff22 0);display:grid;place-items:center;align-content:center;position:relative;text-align:center}
+.dk-ring::before{content:'';position:absolute;inset:11px;border-radius:50%;background:#18245a}.dk-ring>*{position:relative}.dk-ring b{font-size:34px;color:#fff;line-height:1}.dk-ring b i{font-style:normal;font-size:18px;color:#b9c4ff}.dk-ring small{font-size:12.5px;font-weight:800;color:#b9c4ff}
+.dk-grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.dk-route{display:grid;gap:6px;position:relative}.dk-route::before{content:'';position:absolute;left:41px;top:34px;bottom:34px;border-left:3px dashed #ffffff30}
+.dk-node{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:transparent;border:2px solid transparent;border-radius:20px;padding:8px 12px;color:inherit;font:inherit;cursor:pointer;position:relative;z-index:1;transition:background .15s}
+.dk-node:hover{background:#ffffff12}.dk-node.on{background:#ffffff1c;border-color:#8be3ff;box-shadow:0 0 0 4px #8be3ff22}.dk-node:focus-visible{outline:3px solid #f7c968;outline-offset:2px}
+.dk-planet{width:58px;height:58px;flex:none;border-radius:50%;background:conic-gradient(#3fd0b8 var(--p),#ffffff26 0);display:grid;place-items:center}.dk-planet span{width:47px;height:47px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#33478f,#16224f);display:grid;place-items:center;font-size:24px}
+.dk-nt b{display:block;font-size:17px;color:#fff;line-height:1.2}.dk-nt small{font-size:13.5px;color:#b9c4ff;font-weight:750}.dk-nt em{font-style:normal;color:#f7c968;font-weight:900;letter-spacing:1px}
+.dk-nt .tag{display:inline-block;font-size:10.5px;font-weight:900;padding:1px 7px;border-radius:99px;background:#7c5ad6;color:#fff;margin-left:6px;vertical-align:2px}
+.dk-pane{background:#ffffff0f;border:1px solid #ffffff24;border-radius:24px;padding:20px 22px}
+.dk-ph{display:flex;gap:14px;align-items:center;margin-bottom:12px}.dk-pic{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#ffffff18;font-size:30px;flex:none}.dk-ph h3{margin:0;font-size:25px;color:#fff}.dk-ph small{color:#b9c4ff;font-weight:750;font-size:14px}
+.dk-txt{font-size:17px;line-height:1.55;color:#e4e9ff;margin:0 0 14px}.dk-txt b{color:#f7c968}
+.dk-mols{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.dk-mols span{background:#ffffff14;border:1px solid #ffffff26;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15.5px;color:#fff}.dk-mols span.more{color:#b9c4ff;font-weight:700}
+.dk-stars{font-size:22px;letter-spacing:3px;color:#f7c968;margin-right:12px}
+.dk-foot{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.dk-foot .dd-btn-soft{min-height:52px;font-size:17px;padding:0 24px}
+@media(min-width:1600px){.app{max-width:1560px}.dk-grid{grid-template-columns:380px minmax(0,1fr)}.dk-say b{font-size:40px}.dk-art,.dk-ring{width:170px;height:170px}}
+@media(max-width:1099px){.deck{display:none}}
+/* cockpit: while a molecule is in play, the stage is big on the left and a white console holds every control on the right */
+@media(min-width:1100px){
+ body.deskplay .main,body.deskmenu .main{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"card card card" "ref jour vid"}
+ body.deskplay #practice{color:#eef2ff;border-color:#2b3c74;padding:20px 22px 22px;background:radial-gradient(1.3px 1.3px at 14% 22%,#fff8,transparent),radial-gradient(1px 1px at 62% 12%,#fff8,transparent),radial-gradient(1.2px 1.2px at 88% 70%,#fff8,transparent),linear-gradient(155deg,#0f1838 0%,#1b2a62 55%,#1f3d5c 100%);background-size:300px 240px,300px 240px,300px 240px,auto;box-shadow:0 18px 40px #1b2a6240}
+ body.deskplay #practice .toprow h2{color:#fff}body.deskplay #practice .toprow h2 small{color:#b9c4ff!important}body.deskplay #practice .stat b{color:#1b2550}
+ body.deskplay #soundBtn{background:#ffffff18;color:#fff;border-color:#ffffff45}
+ body.deskplay #view{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:repeat(5,auto) 1fr;column-gap:22px;margin-top:12px}
+ body.deskplay #view::before{content:'';grid-column:2;grid-row:1/-1;background:#fbfcff;border-radius:22px;box-shadow:0 10px 26px #0005}
+ body.deskplay #view>*{grid-column:2;margin-left:20px;margin-right:20px;position:relative;color:#1d2b3a;min-width:0}
+ body.deskplay #view>#leftCol{grid-column:1;grid-row:1/-1;margin:0;align-self:start}
+ body.deskplay #stage svg.flat{max-height:max(520px,calc(100vh - 190px))}
+ body.deskplay #stepBar{grid-row:1;margin-top:18px}body.deskplay #panel{grid-row:2}body.deskplay #hintBox{grid-row:3}body.deskplay #fb{grid-row:4}body.deskplay #nextBottom{grid-row:5;width:auto}
+ body.deskplay #view>:last-child,body.deskplay #view>#nextBottom{margin-bottom:20px}
+ body.deskplay .prompt{font-size:21px}body.deskplay .options{grid-template-columns:1fr}body.deskplay .opt{font-size:17.5px;min-height:56px}
+ body.deskplay .keypad{max-width:none}body.deskplay .keypad button{min-height:54px}
+ body.deskplay .tool{min-height:72px;font-size:16.5px}body.deskplay .tool .gl{font-size:24px}body.deskplay .actrow .btn{min-height:56px}
+ body.deskplay .stage .formula-tag{font-size:30px;left:18px;top:38px}body.deskplay .stage .formula-tag small{font-size:14px}body.deskplay .meter{font-size:16px;left:16px;right:16px;top:12px}
+ body.deskplay .v3 .lbl{font-size:14px;left:16px;bottom:12px}body.deskplay .v3 .shape-tag{font-size:16px}
+ body.deskplay #ctips{display:block;grid-row:6;align-self:end;margin-bottom:18px;font-size:13px;line-height:1.5;color:#5c6a75;border-top:1px solid #e4e8f5;padding-top:10px}
+}
+#ctips{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
@@ -441,20 +492,53 @@ function buildCourses(){$('coursePick').innerHTML=COURSES.map(c=>`<button type="
 function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
 /* phones: put the stage at the top so the atoms, the tray and Land it are all on screen while it falls */
 const TOUCH=matchMedia('(pointer:coarse)').matches;
-function toStage(){if(!window.ddView)return;if(innerWidth<1001)ddView.toQuestion($('stepBar'),{behavior:'auto'});else ddView.reveal($('actRow'),{keep:$('stage')})}
+function toStage(){if(!window.ddView)return;if(DESK())ddView.toQuestion($('practice'),{behavior:'auto'});else if(innerWidth<1001)ddView.toQuestion($('stepBar'),{behavior:'auto'});else ddView.reveal($('actRow'),{keep:$('stage')})}
 function reveal(el,keep){if(window.ddView&&el)ddView.reveal(el,keep?{keep}:{})}
-function setView(h,title){stopFall();stop3D();$('view').classList.remove('dd-split');$('view').innerHTML=h;$('modeTitle').innerHTML=title}
+const DESK=()=>matchMedia('(min-width:1100px)').matches;
+/* the cockpit is on while a molecule is on the stage (1100 px and up) */
+function deskPlay(){document.body.classList.toggle('deskplay',DESK()&&!!$('stage'));document.body.classList.toggle('deskmenu',DESK()&&!!$('dkArt'))}
+function setView(h,title){stopFall();stop3D();stopDeckArt();$('view').classList.remove('dd-split');$('view').innerHTML=h;$('modeTitle').innerHTML=title;deskPlay()}
 function openMode(){S.run=null;S.phase='';const m=S.mode;
  if(m==='learn')return lessonMenu();if(m==='drop')return sectorMenu();if(m==='fix')return fixMenu();if(m==='test')return startRun({kind:'test'});if(m==='check')return startCheck()}
-function lessonMenu(){const ls=lessonsFor(S.course);setView(`<p class="tip">Each lesson: a short idea, then 3 molecules with no timer. The 💡 helper walks you through every step.</p><div class="grid-cards">${ls.map((l,i)=>`<button type="button" class="scard ${l.c?'c1a':''}" data-l="${l.id}">${l.c?'<span class="tag">CHEM 1A</span>':''}<b>${i+1}. ${l.t}</b><small>${SEC[l.s].t}</small><span class="stars">${J.lessons[S.course+':'+l.id]?'✅':''}</span></button>`).join('')}</div>`,'🎓 Shape School');
+function lessonMenu(){const ls=lessonsFor(S.course);if(DESK())return deckMenu('learn');setView(`<p class="tip">Each lesson: a short idea, then 3 molecules with no timer. The 💡 helper walks you through every step.</p><div class="grid-cards">${ls.map((l,i)=>`<button type="button" class="scard ${l.c?'c1a':''}" data-l="${l.id}">${l.c?'<span class="tag">CHEM 1A</span>':''}<b>${i+1}. ${l.t}</b><small>${SEC[l.s].t}</small><span class="stars">${J.lessons[S.course+':'+l.id]?'✅':''}</span></button>`).join('')}</div>`,'🎓 Shape School');
  $('view').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lessonIntro(LESSONS.find(l=>l.id===b.dataset.l)))}
 function lessonIntro(l){setView(`<div class="lessonbox"><h3>${l.t}</h3><p>${l.txt}</p>${card(l.card)}</div><button type="button" class="btn dd-btn dd-wide" id="goL" style="margin-top:12px">Start: 3 molecules →</button>`,'🎓 '+l.t);
  $('goL').onclick=()=>startRun({kind:'learn',lesson:l,sector:SEC[l.s]});$('goL').focus({preventScroll:true})}
-function sectorMenu(){const ss=sectorsFor(S.course);setView(`<p class="tip">Clear a level with no misses and no hints for ⭐⭐⭐. Levels go in order, but every one is open.</p><div class="grid-cards">${ss.map((s,i)=>{const st=J.stars[S.course+':'+s.id]||0;return `<button type="button" class="scard ${s.c?'c1a':''}" data-s="${s.id}">${s.c?'<span class="tag">CHEM 1A</span>':''}<b>${s.i} ${i+1}. ${s.t}</b><small>${s.d}</small><span class="stars" aria-label="${st} of 3 stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></button>`}).join('')}</div>`,'🎈 Drop Zone');
+function sectorMenu(){const ss=sectorsFor(S.course);if(DESK())return deckMenu('drop');setView(`<p class="tip">Clear a level with no misses and no hints for ⭐⭐⭐. Levels go in order, but every one is open.</p><div class="grid-cards">${ss.map((s,i)=>{const st=J.stars[S.course+':'+s.id]||0;return `<button type="button" class="scard ${s.c?'c1a':''}" data-s="${s.id}">${s.c?'<span class="tag">CHEM 1A</span>':''}<b>${s.i} ${i+1}. ${s.t}</b><small>${s.d}</small><span class="stars" aria-label="${st} of 3 stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></button>`}).join('')}</div>`,'🎈 Drop Zone');
  $('view').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>startRun({kind:'drop',sector:SEC[b.dataset.s]}))}
 function fixMenu(){const due=dueMist(),later=laterMist().length;
  if(!due.length){setView(`<div class="fb info">🔁 ${later?`Nothing is due right now. ${later} missed molecule${later>1?'s come':' comes'} back later (a day, then 3 days after you fix it).`:'No missed molecules yet. When you miss one anywhere in the game, it comes back here so you can beat it.'}</div><button type="button" class="btn dd-btn dd-wide" id="goD" style="margin-top:12px">Play the Drop Zone →</button>`,'🔁 Fix-it');$('goD').onclick=()=>{S.mode='drop';ui.mode='drop';saveUI();buildModes();openMode()};return}
  startRun({kind:'fix',list:shuf(due).slice(0,6)})}
+
+/* ---------- launch pad (big screens): hero with the next level, a route of levels, and a pane for the one picked ---------- */
+const DK={raf:0,yaw:0,model:null,pitch:.35};
+function stopDeckArt(){if(DK.raf)cancelAnimationFrame(DK.raf);DK.raf=0;DK.model=null}
+function deckArt(id){stopDeckArt();const box=$('dkArt'),m=MOL[id];if(!box||!m||!window.Kit3D)return;try{DK.model=model3D(m)}catch(e){return}
+ const best=Kit3D.bestView(DK.model.g,DK.model.geo,true);DK.yaw=best.yaw;DK.pitch=best.pitch;
+ const draw=()=>{if(!DK.model||!$('dkArt'))return false;$('dkArt').innerHTML=Kit3D.svg(DK.model.g,DK.model.geo,{yaw:DK.yaw,pitch:DK.pitch},{lp:true,w:200,h:200,label:'3-D model of '+m.name});return true};
+ draw();if(RM)return;let last=performance.now(),acc=0;const tick=t=>{const dt=Math.min(.1,(t-last)/1000);last=t;acc+=dt;DK.yaw+=dt*.5;if(acc>1/24){acc=0;if(!draw()){DK.raf=0;return}}DK.raf=requestAnimationFrame(tick)};DK.raf=requestAnimationFrame(tick)}
+function deckMenu(kind){const learn=kind==='learn',items=learn?lessonsFor(S.course):sectorsFor(S.course);
+ const done=it=>learn?!!J.lessons[S.course+':'+it.id]:(J.stars[S.course+':'+it.id]||0),secOf=it=>learn?SEC[it.s]:it;
+ const nextI=Math.max(0,items.findIndex(it=>!done(it)));const next=items[nextI];
+ S.dkSel=S.dkSel||{};let sel=items.find(it=>it.id===S.dkSel[kind+S.course])||next;
+ const got=learn?items.filter(done).length:items.reduce((a,it)=>a+done(it),0),max=learn?items.length:items.length*3;
+ const allDone=learn?got===max:items.every(it=>done(it));
+ const say=allDone?(learn?'Every lesson done. Play the Drop Zone or take a Shape Test.':'Every level cleared. Go back for ⭐⭐⭐ or take a Shape Test.'):(learn?'Short idea, then 3 molecules with no timer. The 💡 helper walks every step.':'Build each Lewis structure before it lands. No misses and no hints = ⭐⭐⭐.');
+ const node=(it,i)=>{const d=done(it),p=learn?(d?100:0):Math.round(d/3*100);return `<button type="button" class="dk-node ${it===sel?'on':''}" data-k="${it.id}" aria-pressed="${it===sel}"><span class="dk-planet" style="--p:${p}%"><span aria-hidden="true">${learn?(d?'✅':secOf(it).i):it.i}</span></span><span class="dk-nt"><b>${i+1}. ${it.t}${it.c?'<span class="tag">1A</span>':''}</b><small>${learn?secOf(it).t:(d?`<em>${'★'.repeat(d)}${'☆'.repeat(3-d)}</em>`:it.d)}</small></span></button>`};
+ setView(`<div class="deck"><div class="dk-hero"><div class="dk-art" id="dkArt" role="img" aria-label="Spinning 3-D molecule"></div>
+  <div class="dk-say"><small>${allDone?'All clear':(learn?'Next lesson':'Next level')} · ${nextI+1} of ${items.length}</small><b>${next.t}</b><p>${say}</p><button type="button" class="btn dd-btn" id="dkGo">${learn?'Start lesson':'Launch'} ${nextI+1} →</button></div>
+  <div class="dk-ring" style="--p:${Math.round(got/max*100)}%"><b>${got}<i>/${max}</i></b><small>${learn?'lessons':'stars'}</small></div></div>
+  <div class="dk-grid"><div class="dk-route" role="group" aria-label="${learn?'Lessons':'Levels'}">${items.map(node).join('')}</div><div class="dk-pane" id="dkPane"></div></div></div>`,learn?'🎓 Shape School':'🎈 Drop Zone');
+ const start=it=>learn?lessonIntro(it):startRun({kind:'drop',sector:it});
+ $('dkGo').onclick=()=>start(next);
+ const pane=it=>{const sec=secOf(it),pool=poolOf(sec,S.course),d=done(it);
+  $('dkPane').innerHTML=`<div class="dk-ph"><span class="dk-pic" aria-hidden="true">${sec.i}</span><div><h3>${it.t}</h3><small>${learn?'Lesson '+(items.indexOf(it)+1)+' · molecules from '+sec.t:sec.d}</small></div></div>
+   ${learn?`<p class="dk-txt">${it.txt}</p>`:''}<div class="dk-mols" aria-label="Molecules in this level">${pool.slice(0,learn?8:14).map(id=>`<span>${fmtF(MOL[id])}</span>`).join('')}${pool.length>(learn?8:14)?`<span class="more">+${pool.length-(learn?8:14)} more</span>`:''}</div>
+   <div class="dk-foot">${learn?(d?'<span class="dk-stars">✅ Done</span>':''):`<span class="dk-stars" aria-label="${d} of 3 stars">${'★'.repeat(d)}${'☆'.repeat(3-d)}</span>`}<button type="button" class="btn dd-btn-soft" id="dkPlay">${learn?(d?'Do it again':'Start this lesson'):(d?'Play again':'Play this level')} →</button></div>`;
+  $('dkPlay').onclick=()=>start(it);deckArt(pool[0])};
+ pane(sel);
+ $('view').querySelectorAll('.dk-node').forEach(b=>b.onclick=()=>{sel=items.find(it=>it.id===b.dataset.k);S.dkSel[kind+S.course]=sel.id;
+  $('view').querySelectorAll('.dk-node').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});pane(sel)})}
 /* ---------- a run of molecules ---------- */
 function startRun(o){const R={kind:o.kind,sector:o.sector||null,lesson:o.lesson||null,i:0,misses:0,hints:0,assisted:0,score:0,done:[],missed:[]};
  const one=params.get('mol');
@@ -467,13 +551,14 @@ function runTitle(){const R=S.run;return R.kind==='test'?'⏱️ Shape Test':R.k
 function nextMol(){const R=S.run;if(R.i>=R.list.length)return endRun();const m=MOL[R.list[R.i]];S.m=m;S.t0=Date.now();
  S.mm={miss:0,slip:'',hints:0,assisted:false,lands:0,logged:false,pts:0,lockI:0,lockMiss:0};
  S.B={clp:0,out:m.out.map(()=>({o:0,lp:0}))};S.tool='bond';S.count='';
- const split=matchMedia('(min-width:1001px)').matches;
+ const split=matchMedia('(min-width:1001px) and (max-width:1099px)').matches;
  setView(`<div class="chipbar" id="stepBar"></div>
  <div class="playwrap dd-split-left" id="leftCol"><div class="stage" id="stage"><svg class="flat" id="flat" viewBox="0 0 360 440" role="group" aria-label="Build area"></svg><canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <div class="meter" id="meter" aria-live="polite"><span>⚡</span><div class="bar"><i id="mBar"></i></div><b id="mTxt"></b></div><div class="formula-tag" id="ftag"></div><div class="alt" id="alt"><i id="altDot"></i></div>
   <div class="v3" id="v3"><div class="v3svg" id="v3svg"></div><div class="shape-tag" id="shapeTag" hidden></div><div class="lbl" id="v3lbl">Drag to turn it. Purple balloons are lone pairs.</div></div></div></div>
  <div id="panel" class="panel"></div><div class="hintbox" id="hintBox"></div><div class="fb" id="fb" role="status" aria-live="polite"></div>
- <button class="btn dd-btn dd-wide hidden" id="nextBottom" type="button">Next molecule →</button>`,runTitle()+` <small style="font-size:14px;color:#5c6a75">${R.i+1}/${R.list.length}</small>`);
+ <button class="btn dd-btn dd-wide hidden" id="nextBottom" type="button">Next molecule →</button>
+ <p id="ctips"><b>Keys:</b> 0–9 then Enter to count · B bond · L lone pair · T take back · D land it · 1–4 answer · Enter next</p>`,runTitle()+` <small style="font-size:14px;color:#5c6a75">${R.i+1}/${R.list.length}</small>`);
  if(split){$('view').classList.add('dd-split');$('view').style.setProperty('--dd-left-row','1')}
  $('nextBottom').onclick=()=>{R.i++;nextMol();goTop()};
  $('ftag').innerHTML=`${fmtF(m)}<small>${esc(m.name)}</small>`;
@@ -694,7 +779,10 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
  if(S.phase==='count'&&e.key==='Enter'&&t!=='BUTTON'){e.preventDefault();checkCount();return}
  if(S.phase==='build'){const k={b:'bond',l:'pair',p:'pair',t:'undo',u:'undo'}[e.key.toLowerCase()];if(k){const b=document.querySelector(`#tray [data-t="${k}"]`);b&&b.click();return}if(e.key.toLowerCase()==='d'){land(false);return}}
  if(e.key==='Enter'&&!/^(BUTTON|SUMMARY|A)$/.test(t)){const nb=$('nextBottom');if(nb&&!nb.classList.contains('hidden')){e.preventDefault();nb.click()}}});
-addEventListener('resize',()=>{sizeFx();if(V3.model&&$('stage')){const box=$('stage');V3.H=Math.round(360*box.clientHeight/Math.max(1,box.clientWidth));render3D()}});
+addEventListener('resize',()=>{const was=document.body.classList.contains('deskplay'),wasDeck=!!$('dkArt');deskPlay();
+ if(!S.run&&(S.mode==='learn'||S.mode==='drop')&&wasDeck!==DESK()&&($('dkArt')||$('view').querySelector('.grid-cards')))openMode();
+ if($('stage')&&!DESK()){const sp=matchMedia('(min-width:1001px)').matches;$('view').classList.toggle('dd-split',sp);if(sp)$('view').style.setProperty('--dd-left-row','1')}else if(DESK())$('view').classList.remove('dd-split');
+ sizeFx();if(V3.model&&$('stage')){const box=$('stage');V3.H=Math.round(360*box.clientHeight/Math.max(1,box.clientWidth));render3D()}});
 /* Self-audit: audit() in the console */
 function audit(){const bad=[];for(const c of COURSES){for(const id of coursePool(c)){const m=MOL[id];if(!m){bad.push(c+' missing '+id);continue}if(!vsOf(m))bad.push(id+' no VSEPR row');
   const qs=lockQs(m,c,null);qs.forEach(q=>{if(!q.options.includes(q.answer))bad.push(id+' '+q.k+' answer not in options');q.options.forEach(o=>{if(o!==q.answer&&!q.whyNot[o])bad.push(id+' '+q.k+' no why for '+o)})})}
