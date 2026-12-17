@@ -1,0 +1,58 @@
+{
+  "title": "Shape Shifter!: Lewis Structures, VSEPR & Polarity — ItsDrDan",
+  "author": "Dr. Dan (ItsDrDan)",
+  "course": "CHEM 3A and CHEM 1A",
+  "chapters": {
+    "CHEM 3A": "Chapter 6 (Lewis structures, VSEPR shapes, polarity: textbook 6.1–6.7)",
+    "CHEM 1A": "Chapters 8–9 (Lewis structures, formal charge, resonance, expanded octets, VSEPR, polarity, hybridization)"
+  },
+  "description": "Original arcade game for Lewis structures and molecular shape. Each round a molecule's central atom drifts down toward a landing pad. The student first fills the electron meter by counting valence electrons (an on-screen number pad; − charge adds, + takes away), picks the central atom (H never; the atom there's only one of, the one that makes the most bonds, the least electronegative), then builds the Lewis structure before it lands: 🔗 Bond (tap again for double, then triple), •• Lone pair and ⌫ Take back, with the meter counting down the electrons left. Land early for bonus points. Every wrong landing explains itself and the atom floats back up: 'You used 20 electrons; SO₂ has 18', 'O has 6 electrons around it… needs 8', 'H holds only 2 electrons', 'S has only 6 electrons: erase a lone pair on O and reuse it as a double bond', boron octet exceptions, period-2 atoms can't expand, and valid-but-not-best structures with their formal charges. 💡 Hint gives the next class step for the student's own structure. A correct structure shape-shifts from the flat drawing into its 3-D VSEPR model (shared Kit3D model kit, lone pairs as purple balloons, drag to turn), then 🔒 Shape Lock asks electron group geometry, molecular shape, ideal bond angle (Dr. Dan's rulings: < 109.5° for bent and trigonal pyramidal from 4 groups, < 120° from 3), polar or nonpolar (SNAP), and in CHEM 1A hybridization; resonance levels ask how many structures and the formal-charge level asks the central atom's formal charge. Every wrong choice has its own reason. Modes: 🎓 Shape School (8 lessons for CHEM 3A, 10 for 1A, no timer, the helper walks each step), 🎈 Drop Zone (8 levels for 3A: Four Bonds, Balloon Pop, Mixed Crew, Double Trouble, Bracket Bay ions, Paint Mixer resonance, Short Stack exceptions, Shape Shuffle; 1A adds Wide Load (5 groups), Octa Tower (6 groups), Formal Charge Court and Grand Shuffle; 3 stars each), 🔁 Fix-it (missed molecules come back now, a day later and 3 days later), ⏱️ Shape Test (10 drops, faster, no hints) and 📝 Skill Check (10 test-style questions like Skill Check #6: valence electrons, central atom, electron groups, lone pairs in the whole structure, shape, angle, polarity, hybridization). 88 molecules and ions, all copied from Lewis Structure Studio's bank. Present to class (Skill Check mix with a reason for every wrong choice), method cards, matched ItsDrDan videos, XP and badges. Deep links: ?course=1A, ?mode=learn|drop|fix|test|check, &sector=<id>, ?mol=<id>.",
+  "tags": [
+    "arcade",
+    "CHEM 3A",
+    "CHEM 1A",
+    "chemistry",
+    "Lewis structures",
+    "valence electrons",
+    "central atom",
+    "octet rule",
+    "octet exceptions",
+    "expanded octet",
+    "formal charge",
+    "resonance",
+    "VSEPR",
+    "electron group geometry",
+    "molecular shape",
+    "bond angles",
+    "polarity",
+    "SNAP",
+    "hybridization",
+    "3-D models",
+    "skill check",
+    "spaced review"
+  ],
+  "version": "1.0",
+  "status": "working",
+  "provides": [
+    {
+      "what": "Lewis structure judge for one-center molecules and ions: judge(m, build, course, strict) checks a student's bonds and lone pairs in class order (every outer atom bonded, electron total, H duets, outer octets, the center: octet, B/Be exceptions, expanded octets only in period 3+, CHEM 3A keeps octets) and returns a slip code and a student-facing reason, including valid-but-not-best structures with their formal charges; buildHint(m, build, course) gives the next class step for the student's own structure; centerOf/centerWhy pick and explain the central atom",
+      "where": "index.html (between CORE-START and CORE-END: judge, buildHint, shareAtom, centerOf, centerWhy, fcList, valenceTotal, countOpts)",
+      "use": "Copy the CORE block (with molecules.js) for any build-a-Lewis-structure task; tools/check.js shows how to load it in Node"
+    },
+    {
+      "what": "VSEPR question maker with a reason for every wrong choice: lockQs(m, course, level) gives electron group geometry, molecular shape, ideal bond angle (Dr. Dan's < 109.5° / < 120° rulings), polar or nonpolar by SNAP (polarWhy), hybridization, resonance count and formal charge questions; skillQ(m, kind, course) adds valence-electron count, central atom, electron groups and lone-pairs-in-the-whole-structure questions whose wrong choices are real slips (forgot the charge, counted each element once, a double bond as two groups)",
+      "where": "index.html (CORE block: VSEPR, lockQs, skillQ, snapPolar, polarWhy, resCount)",
+      "use": "Use lockQs/skillQ for any shape or polarity multiple choice; Present to class already sends skillQ questions"
+    },
+    {
+      "what": "One-center molecules and ions from Lewis Structure Studio as plain data (center, lone pairs on it, each outer atom's bond order and lone pairs, charge, octet alternatives, resonance count, polar flag), rebuilt by tools/build-data.js",
+      "where": "molecules.js (window.SS_MOLS) + tools/build-data.js",
+      "use": "Load molecules.js for one-center Lewis/VSEPR data; rerun node tools/build-data.js after Lewis Structure Studio changes a molecule"
+    },
+    {
+      "what": "Flat Lewis structure → 3-D VSEPR 'shape shift' animation: draws the flat structure (bonds, dot pairs, ion brackets), then morphs it into the Kit3D.vsepr model with lone pairs placed by VSEPR rules (slotsFor: equatorial for 5 groups, opposite for 6) and spins it (Kit3D.svg, drag to turn, slow-device and reduced-motion fallbacks)",
+      "where": "index.html (drawFlat, flatGeom, model3D, shift3D, render3D, spin3D; slotsFor in CORE)",
+      "use": "Reuse model3D(m) + Kit3D.svg for any VSEPR picture with lone-pair balloons"
+    }
+  ]
+}
