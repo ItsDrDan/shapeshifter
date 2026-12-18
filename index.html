@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Shape Shifter! · Lewis structures, electron groups, VSEPR shapes, bond angles and polarity · CHEM 3A Ch 6 · CHEM 1A Ch 8–9
      Original arcade design (Dr. Dan, 2026-12-16). Started from game-template.html; structure modeled on Salt Mine!.
      Reuses (no second copies): molecule data from Lewis Structure Studio (molecules.js, made by tools/build-data.js),
@@ -21,7 +21,7 @@
 <style>
 :root{--ink:#22313b;--muted:#5c6a75;--line:#e4dfd3;--card:#fffefa;--blue:#4a9fd6;--night:#12213b;--teal:#3fd0b8;--lav:#b79cf0}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;touch-action:manipulation}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.45;min-height:100vh;
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.45;min-height:100vh;min-height:100dvh;
  background:radial-gradient(circle at 8% -5%,#e4e0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#dff7f1 0,transparent 34%),linear-gradient(120deg,#f4f6ff,#fffaf2 50%,#f1fbf8);background-attachment:fixed}
 button,input,select{font:inherit;color:inherit}.hidden{display:none!important}
 button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -64,8 +64,8 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 /* play area */
 .playwrap{margin-top:10px}
 .stage{position:relative;border-radius:20px;overflow:hidden;background:url(assets/bg-stage.webp) center/cover no-repeat,radial-gradient(ellipse at 50% 0,#28407a 0,#152747 55%,#0e1a33);border:2px solid #22355e;box-shadow:inset 0 0 40px #0008;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.stage svg.flat{display:block;width:100%;height:auto;max-height:min(60vh,560px)}
-@media(max-width:700px){.stage svg.flat{max-height:min(50vh,430px)}}
+.stage svg.flat{display:block;width:100%;height:auto;max-height:min(60vh,560px);max-height:min(60dvh,560px)}
+@media(max-width:700px){.stage svg.flat{max-height:min(50vh,430px);max-height:min(50dvh,430px)}}
 .stage .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .meter{position:absolute;left:10px;right:10px;top:8px;display:flex;align-items:center;gap:8px;color:#e8f0ff;font-weight:900;font-size:14px;pointer-events:none;z-index:2}
 .meter .bar{flex:1;height:14px;border-radius:99px;background:#ffffff22;overflow:hidden;border:1px solid #ffffff33}
@@ -180,7 +180,7 @@ table.vs{border-collapse:collapse;width:100%;font-size:12.5px}table.vs th,table.
  body.deskplay #view::before{content:'';grid-column:2;grid-row:1/-1;background:#fbfcff;border-radius:22px;box-shadow:0 10px 26px #0005}
  body.deskplay #view>*{grid-column:2;margin-left:20px;margin-right:20px;position:relative;color:#1d2b3a;min-width:0}
  body.deskplay #view>#leftCol{grid-column:1;grid-row:1/-1;margin:0;align-self:start}
- body.deskplay #stage svg.flat{max-height:max(520px,calc(100vh - 190px))}
+ body.deskplay #stage svg.flat{max-height:max(520px,calc(100vh - 190px));max-height:max(520px,calc(100dvh - 190px))}
  body.deskplay #stepBar{grid-row:1;margin-top:18px}body.deskplay #panel{grid-row:2}body.deskplay #hintBox{grid-row:3}body.deskplay #fb{grid-row:4}body.deskplay #nextBottom{grid-row:5;width:auto}
  body.deskplay #view>:last-child,body.deskplay #view>#nextBottom{margin-bottom:20px}
  body.deskplay .prompt{font-size:21px}body.deskplay .options{grid-template-columns:1fr}body.deskplay .opt{font-size:17.5px;min-height:56px}
@@ -191,6 +191,24 @@ table.vs{border-collapse:collapse;width:100%;font-size:12.5px}table.vs th,table.
  body.deskplay #ctips{display:block;grid-row:6;align-self:end;margin-bottom:18px;font-size:13px;line-height:1.5;color:#5c6a75;border-top:1px solid #e4e8f5;padding-top:10px}
 }
 #ctips{display:none}
+/* Phones turned sideways (short screens): notch-safe sides, a slim header, and a side-by-side play view
+   (stage on the left, kept in view; steps, tools and feedback scroll on the right). */
+.app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+@media (orientation:landscape) and (max-height:500px){
+ .app{padding:6px max(10px,env(safe-area-inset-right)) 24px max(10px,env(safe-area-inset-left))}
+ .hero{padding:6px 12px;border-radius:16px}.subtitle{display:none}.logo{width:44px;flex-basis:44px;height:auto}.hero h1{font-size:22px}
+ .main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "jour" "vid";margin-top:6px}
+ .card{padding:10px 12px}.toprow h2{font-size:19px}.stat{padding:2px 8px}.stat b{font-size:16px}.stat span,.stat small{font-size:11px}
+ .options{grid-template-columns:1fr 1fr}
+ body.landplay .prompt{font-size:16.5px}body.landplay .opt{min-height:44px;font-size:15px}
+ body.landplay .tool{min-height:52px}body.landplay .keypad button{min-height:42px}
+}
+/* body.landplay (set by deskPlay): phones sideways, and tablets sideways under 1100 px (e.g. iPad 1024×768) */
+body.landplay #view{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);column-gap:14px;align-items:start;margin-top:6px}
+body.landplay #view>*{grid-column:2;min-width:0}
+body.landplay #view>#leftCol{grid-column:1;grid-row:1/span 40;position:sticky;top:4px;align-self:start;margin:0}
+body.landplay #stage svg.flat{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+@media(min-width:1001px){body.landplay .main{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"card card card" "ref jour vid"}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
@@ -492,11 +510,12 @@ function buildCourses(){$('coursePick').innerHTML=COURSES.map(c=>`<button type="
 function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
 /* phones: put the stage at the top so the atoms, the tray and Land it are all on screen while it falls */
 const TOUCH=matchMedia('(pointer:coarse)').matches;
-function toStage(){if(!window.ddView)return;if(DESK())ddView.toQuestion($('practice'),{behavior:'auto'});else if(innerWidth<1001)ddView.toQuestion($('stepBar'),{behavior:'auto'});else ddView.reveal($('actRow'),{keep:$('stage')})}
+function toStage(){if(!window.ddView)return;if(LAND())ddView.toQuestion($('view'),{behavior:'auto'});else if(DESK())ddView.toQuestion($('practice'),{behavior:'auto'});else if(innerWidth<1001)ddView.toQuestion($('stepBar'),{behavior:'auto'});else ddView.reveal($('actRow'),{keep:$('stage')})}
 function reveal(el,keep){if(window.ddView&&el)ddView.reveal(el,keep?{keep}:{})}
 const DESK=()=>matchMedia('(min-width:1100px)').matches;
 /* the cockpit is on while a molecule is on the stage (1100 px and up) */
-function deskPlay(){document.body.classList.toggle('deskplay',DESK()&&!!$('stage'));document.body.classList.toggle('deskmenu',DESK()&&!!$('dkArt'))}
+const LAND=()=>!DESK()&&matchMedia('(orientation:landscape) and (max-height:500px), (orientation:landscape) and (min-width:1001px)').matches;
+function deskPlay(){document.body.classList.toggle('deskplay',DESK()&&!!$('stage'));document.body.classList.toggle('landplay',LAND()&&!!$('stage'));document.body.classList.toggle('deskmenu',DESK()&&!!$('dkArt'))}
 function setView(h,title){stopFall();stop3D();stopDeckArt();$('view').classList.remove('dd-split');$('view').innerHTML=h;$('modeTitle').innerHTML=title;deskPlay()}
 function openMode(){S.run=null;S.phase='';const m=S.mode;
  if(m==='learn')return lessonMenu();if(m==='drop')return sectorMenu();if(m==='fix')return fixMenu();if(m==='test')return startRun({kind:'test'});if(m==='check')return startCheck()}
@@ -551,7 +570,6 @@ function runTitle(){const R=S.run;return R.kind==='test'?'⏱️ Shape Test':R.k
 function nextMol(){const R=S.run;if(R.i>=R.list.length)return endRun();const m=MOL[R.list[R.i]];S.m=m;S.t0=Date.now();
  S.mm={miss:0,slip:'',hints:0,assisted:false,lands:0,logged:false,pts:0,lockI:0,lockMiss:0};
  S.B={clp:0,out:m.out.map(()=>({o:0,lp:0}))};S.tool='bond';S.count='';
- const split=matchMedia('(min-width:1001px) and (max-width:1099px)').matches;
  setView(`<div class="chipbar" id="stepBar"></div>
  <div class="playwrap dd-split-left" id="leftCol"><div class="stage" id="stage"><svg class="flat" id="flat" viewBox="0 0 360 440" role="group" aria-label="Build area"></svg><canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <div class="meter" id="meter" aria-live="polite"><span>⚡</span><div class="bar"><i id="mBar"></i></div><b id="mTxt"></b></div><div class="formula-tag" id="ftag"></div><div class="alt" id="alt"><i id="altDot"></i></div>
@@ -559,7 +577,6 @@ function nextMol(){const R=S.run;if(R.i>=R.list.length)return endRun();const m=M
  <div id="panel" class="panel"></div><div class="hintbox" id="hintBox"></div><div class="fb" id="fb" role="status" aria-live="polite"></div>
  <button class="btn dd-btn dd-wide hidden" id="nextBottom" type="button">Next molecule →</button>
  <p id="ctips"><b>Keys:</b> 0–9 then Enter to count · B bond · L lone pair · T take back · D land it · 1–4 answer · Enter next</p>`,runTitle()+` <small style="font-size:14px;color:#5c6a75">${R.i+1}/${R.list.length}</small>`);
- if(split){$('view').classList.add('dd-split');$('view').style.setProperty('--dd-left-row','1')}
  $('nextBottom').onclick=()=>{R.i++;nextMol();goTop()};
  $('ftag').innerHTML=`${fmtF(m)}<small>${esc(m.name)}</small>`;
  sizeFx();drawFlat();phaseCount();video(m.q?'count':'count')}
@@ -781,10 +798,12 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
  if(S.phase==='count'&&e.key==='Enter'&&t!=='BUTTON'){e.preventDefault();checkCount();return}
  if(S.phase==='build'){const k={b:'bond',l:'pair',p:'pair',t:'undo',u:'undo'}[e.key.toLowerCase()];if(k){const b=document.querySelector(`#tray [data-t="${k}"]`);b&&b.click();return}if(e.key.toLowerCase()==='d'){land(false);return}}
  if(e.key==='Enter'&&!/^(BUTTON|SUMMARY|A)$/.test(t)){const nb=$('nextBottom');if(nb&&!nb.classList.contains('hidden')){e.preventDefault();nb.click()}}});
-addEventListener('resize',()=>{const was=document.body.classList.contains('deskplay'),wasDeck=!!$('dkArt');deskPlay();
+function onResize(){const was=document.body.classList.contains('deskplay'),wasDeck=!!$('dkArt');deskPlay();
  if(!S.run&&(S.mode==='learn'||S.mode==='drop')&&wasDeck!==DESK()&&($('dkArt')||$('view').querySelector('.grid-cards')))openMode();
- if($('stage')&&!DESK()){const sp=matchMedia('(min-width:1001px)').matches;$('view').classList.toggle('dd-split',sp);if(sp)$('view').style.setProperty('--dd-left-row','1')}else if(DESK())$('view').classList.remove('dd-split');
- sizeFx();if(V3.model&&$('stage')){const box=$('stage');V3.H=Math.round(360*box.clientHeight/Math.max(1,box.clientWidth));render3D()}});
+ sizeFx();if(V3.model&&$('stage')){const box=$('stage');V3.H=Math.round(360*box.clientHeight/Math.max(1,box.clientWidth));render3D()}}
+/* Rotating the phone mid-round only re-lays the page: the falling atom, the build and the score carry on.
+   iOS reports the new size a moment after orientationchange, so measure again shortly after. */
+addEventListener('resize',onResize);addEventListener('orientationchange',()=>{onResize();setTimeout(onResize,350)});
 /* Self-audit: audit() in the console */
 function audit(){const bad=[];for(const c of COURSES){for(const id of coursePool(c)){const m=MOL[id];if(!m){bad.push(c+' missing '+id);continue}if(!vsOf(m))bad.push(id+' no VSEPR row');
   const qs=lockQs(m,c,null);qs.forEach(q=>{if(!q.options.includes(q.answer))bad.push(id+' '+q.k+' answer not in options');q.options.forEach(o=>{if(o!==q.answer&&!q.whyNot[o])bad.push(id+' '+q.k+' no why for '+o)})})}
