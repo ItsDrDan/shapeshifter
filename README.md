@@ -68,9 +68,14 @@ Modes, from Learn → Practice → Test:
 
 It also compares `molecules.js` with the lewisstructures clone.
 
+## Vetting checklist
+`vet.html` (https://itsdrdan.github.io/shapeshifter/vet.html) lists one link per mode, lesson, level, Skill Check question kind and 3-D shape (55 links), each with a tick box and a notes box; ticks and notes stay in that browser only. Rebuild it with `node tools/make-vet.js` after adding a lesson or level.
+
 ## Deep links
 - `?course=1A`
 - `?mode=learn|drop|fix|test|check`
+- `&level=N` with `mode=learn` (lesson N) or `mode=drop` (level N), counted in the course's own list
+- `&kind=count|center|groups|lp|shape|angle|polar|hyb` with `mode=check` (10 questions of one kind; `hyb` needs `course=1A`)
 - `&sector=four|pop|mixed|double|ions|res|short|boss3|five|six|fc|boss1`
 - `?mol=<id>` (one molecule, using an id from molecules.js)
 - `?mute=1`

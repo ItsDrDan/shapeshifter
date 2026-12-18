@@ -742,11 +742,13 @@ function endRun(){const R=S.run,n=R.list.length;stopFall();stop3D();let st=0,res
  $('resAgain').onclick=()=>{R.kind==='learn'?startRun({kind:'learn',lesson:R.lesson,sector:R.sector}):R.kind==='fix'?openMode():startRun({kind:R.kind,sector:R.sector});goTop()};
  buildModes();$('resNext').focus({preventScroll:true})}
 /* ---------- Skill Check: 10 test-style questions, no board ---------- */
-function skillSet(course,n=10){const kinds=['count','center','groups','lp','shape','angle','polar','shape','groups','count',...(course==='1A'?['hyb']:[])],due=dueMist(),pool=shuf(coursePool(course)),out=[],used=new Set();let pi=0;
+function skillSet(course,n=10,only){const kinds=only?[only]:['count','center','groups','lp','shape','angle','polar','shape','groups','count',...(course==='1A'?['hyb']:[])],due=dueMist(),pool=shuf(coursePool(course)),out=[],used=new Set();let pi=0;
  for(let i=0;out.length<n&&i<80;i++){const kind=kinds[(out.length+i)%kinds.length];const id=due.find(d=>!used.has(d))||pool[pi++%pool.length];const m=MOL[id];if(!m||used.has(id))continue;
   if(kind==='polar'&&!m.askPolar)continue;const q=skillQ(m,kind,course);if(!q||q.options.length<2||new Set(q.options).size!==q.options.length)continue;used.add(id);out.push(q)}
  return out}
-function startCheck(){S.chk={qs:skillSet(S.course),i:0,right:0};S.t0=Date.now();checkQ()}
+/* ?mode=check&kind=count|center|groups|lp|shape|angle|polar|hyb: one question kind only (vetting and class links) */
+const SKILL_KINDS=['count','center','groups','lp','shape','angle','polar','hyb'];
+function startCheck(){const pk=params.get('kind'),only=SKILL_KINDS.includes(pk)&&!startCheck.used&&(pk!=='hyb'||S.course==='1A')?pk:null;startCheck.used=1;S.chk={qs:skillSet(S.course,10,only),i:0,right:0};S.t0=Date.now();checkQ()}
 function checkQ(){const C=S.chk;if(C.i>=C.qs.length)return checkEnd();const q=C.qs[C.i];q.done=false;S.t0=Date.now();
  setView(`<p class="prompt">${C.i+1}/${C.qs.length}. ${q.prompt}</p><div class="options" id="opts">${q.options.map((o,k)=>`<button type="button" class="opt" data-k="${esc(o)}"><span class="L" aria-hidden="true">${k+1}</span>${esc(o)}</button>`).join('')}</div>
  <div class="hintbox" id="hintBox"></div><div class="fb" id="fb" role="status" aria-live="polite"></div><button class="btn dd-btn dd-wide hidden" id="nextBottom" type="button">Next question →</button>`,'📝 Skill Check');
@@ -793,8 +795,11 @@ addEventListener('DOMContentLoaded',()=>{if(window.CGPresent)CGPresent.init({src
 /* logo picture (if the art has arrived) */
 {const im=new Image();im.onload=()=>{$('logoBox').innerHTML='';$('logoBox').appendChild(im);im.alt=''};im.src='assets/logo.webp'}
 paintSound();buildCourses();buildModes();renderJ();renderRef();video('draw');
-const ps=params.get('sector');
-if(S.mode==='drop'&&ps&&SEC[ps]&&(!SEC[ps].c||SEC[ps].c===S.course))startRun({kind:'drop',sector:SEC[ps]});else if(params.get('mol')&&MOL[params.get('mol')]&&(S.mode==='drop'||S.mode==='learn')){startRun({kind:'drop',sector:SECTORS[0]})}else openMode();
+const ps=params.get('sector'),pl=parseInt(params.get('level'),10);
+/* ?mode=learn&level=N opens lesson N; ?mode=drop&level=N starts level N (both count in the current course's list) */
+if(S.mode==='learn'&&pl>0&&lessonsFor(S.course)[pl-1])lessonIntro(lessonsFor(S.course)[pl-1]);
+else if(S.mode==='drop'&&pl>0&&sectorsFor(S.course)[pl-1])startRun({kind:'drop',sector:sectorsFor(S.course)[pl-1]});
+else if(S.mode==='drop'&&ps&&SEC[ps]&&(!SEC[ps].c||SEC[ps].c===S.course))startRun({kind:'drop',sector:SEC[ps]});else if(params.get('mol')&&MOL[params.get('mol')]&&(S.mode==='drop'||S.mode==='learn')){startRun({kind:'drop',sector:SECTORS[0]})}else openMode();
 if(window.ddTour)ddTour.init({id:'shapeshifter',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct&&!params.get('mode')});
 </script>
 </body></html>
