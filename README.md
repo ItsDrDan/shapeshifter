@@ -81,6 +81,7 @@ It also compares `molecules.js` with the lewisstructures clone.
 - `?mute=1`
 - `?motion=0`
 
-Current version: **1.1** (2026-12-16).
+Current version: **1.2** (2026-12-18).
+- 1.2 (2026-12-18): Review fixes and sideways phones. Phones and tablets turned sideways (and iPads under 1100 px) show the picture beside the steps; a round keeps going when the phone rotates. Formal Charge Court now asks for the center's formal charge in the octet-only structure (+1, +2 or +3; the best structure is always 0). A looser "less than" angle (<120° when the answer is <109.5°) is no longer offered as a wrong choice. A level opens on the play card on desktops and sideways screens. No requests for art that isn't made yet (HAS_ART). Also vet.html (see below).
 - 1.1 (2026-12-16): Big-screen layout (1100 px and up), like Chirality Pilot. Shape School and the Drop Zone open on a night-sky launch pad: the next lesson or level with one Start button, its molecule spinning in 3-D, a progress ring, a route of every level (stars on each), and a pane with the picked level's molecules. While a molecule is in play the stage fills the left side and a white console on the right holds every control; Reference, Journey and the videos sit in a row below. Phones and screens under 1100 px are unchanged.
 - 1.0 (2026-12-16): First version. No art yet: see ART-BRIEF.md. The game draws its own logo and shows emoji on the tiles until the pictures arrive.
